@@ -104,6 +104,7 @@ const requests: Record<string, (value: never) => void> = {
   },
   // The server's bounds of a message: 1–100,000 characters of text, at most 32 references and 16 client tools with distinct names.
   SendAiMessage(message: M.SendAiMessage) {
+    require(message.clientMessageId !== undefined);
     id(message.clientMessageId);
     id(message.conversationId);
     require(nonBlank(message.text) && message.text.length <= 100_000);

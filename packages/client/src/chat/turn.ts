@@ -156,7 +156,6 @@ export function openTurn(
   const options = request.options;
   return client.ai.stream(
     {
-      clientMessageId: crypto.randomUUID(),
       text: turn.text as string,
       conversationId: turn.conversationId ?? null,
       sources: options?.sources ?? null,

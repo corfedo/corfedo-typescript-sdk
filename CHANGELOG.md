@@ -4,6 +4,11 @@ All notable changes to `@corfedo/client`, `@corfedo/ai-sdk` and `@corfedo/langch
 released together with one version. Versions follow Semantic Versioning; each release is tagged
 `v<version>`.
 
+## Unreleased
+
+- `@corfedo/client`: `SendAiMessage.clientMessageId` is optional. A message without one gets a new ID per call,
+  which the SDK's resends inside that call keep; set it to repeat a message across calls or processes.
+
 ## 0.0.1
 
 First public release.

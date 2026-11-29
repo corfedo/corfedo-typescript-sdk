@@ -39,15 +39,21 @@ export class AiOperations {
    * credential's admitted lifetime ends; a result with status `running` is then followed with `reattach`
    * after its sequence. A lost response is recovered by sending the same message again: its client
    * message ID returns the existing run.
+   *
+   * A message without a client message ID gets a new one for this call, so calling again sends a new
+   * message. Set the ID to repeat a message across calls or processes.
    */
   async send(message: SendAiMessage, options: CallOptions = {}): Promise<AiRunResult> {
-    const body = serialize("SendAiMessage", { ...message, stream: null }, maximumMessageBytes, "sendAiMessage");
+    const body = serialize("SendAiMessage", identified(message, null), maximumMessageBytes, "sendAiMessage");
     return this.#wait("api/v1/ai/messages", "sendAiMessage", body, options);
   }
 
-  /** Sends a message and streams its run; see `AiRunStream`. The request is sent when iteration starts. */
+  /**
+   * Sends a message and streams its run; see `AiRunStream`. The request is sent when iteration starts.
+   * A message without a client message ID gets a new one, as with `send`.
+   */
   stream(message: SendAiMessage, options: CallOptions = {}): AiRunStream {
-    const body = serialize("SendAiMessage", { ...message, stream: true }, maximumMessageBytes, "sendAiMessage");
+    const body = serialize("SendAiMessage", identified(message, true), maximumMessageBytes, "sendAiMessage");
     return this.#open(Origin.Message, body, undefined, undefined, undefined, options);
   }
 
@@ -187,4 +193,8 @@ function id(value: string): string {
   if (typeof value !== "string" || !guidPattern.test(value) || value === emptyGuid)
     throw new TypeError("A Corfedo ID is required.");
   return value.toLowerCase();
+}
+
+function identified(message: SendAiMessage, stream: boolean | null): SendAiMessage {
+  return { ...message, clientMessageId: message.clientMessageId ?? crypto.randomUUID(), stream };
 }

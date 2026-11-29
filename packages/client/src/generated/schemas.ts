@@ -1387,7 +1387,7 @@ export const schemas: Readonly<Record<string, SchemaSpec>> = {
   SendAiMessage: {
     fields: [
       { name: "conversationId", type: "uuid", nullable: true },
-      { name: "clientMessageId", type: "uuid", required: true },
+      { name: "clientMessageId", type: "uuid" },
       { name: "text", type: "string", required: true },
       { name: "sources", type: "AiSources", nullable: true },
       { name: "references", type: { array: "AiReference" }, nullable: true },

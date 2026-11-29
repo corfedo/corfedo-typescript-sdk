@@ -1332,7 +1332,7 @@ export type SecurityUncertainReason = "installedVersionInvalid" | "advisoryBound
 
 export interface SendAiMessage {
   conversationId?: string | null;
-  clientMessageId: string;
+  clientMessageId?: string;
   text: string;
   sources?: AiSources | null;
   references?: AiReference[] | null;

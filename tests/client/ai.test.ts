@@ -398,6 +398,33 @@ describe("AI runs", () => {
     expect(requests[1]?.accept).toBe("application/json");
   });
 
+  it("gives a message without a client message ID a new one per call, which its resends keep", async () => {
+    const result = {
+      runId: RUN,
+      conversationId: CONVERSATION,
+      messageId: MESSAGE,
+      status: "ended",
+      outcome: "completed",
+      answer: "a",
+      requiredCalls: [],
+      sequence: "9",
+    };
+    const { ai, requests } = client([
+      stream("", "drop"),
+      stream(STARTED + COMPLETED),
+      failure("unavailable", 503),
+      json(result),
+    ]);
+    const message: SendAiMessage = { text: "q" };
+    await read(ai.stream(message));
+    await ai.send(message);
+    const ids = requests.map((request) => JSON.parse(request.body).clientMessageId as string);
+    expect(ids[0]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+    expect([ids[0], ids[2]]).toEqual([ids[1], ids[3]]);
+    expect(ids[0]).not.toBe(ids[2]);
+    expect(message.clientMessageId).toBeUndefined();
+  });
+
   it("renews an expired credential and reattaches inside the same call", async () => {
     let token = 0;
     const credential: Credential = {

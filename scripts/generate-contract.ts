@@ -26,6 +26,9 @@ const explicitDefaults: Record<string, Json> = {
   "ListAdvisories.limit": 50,
 };
 
+// The SDK sends a new client message ID when the caller sets none; see AiOperations.
+const sdkOptional = new Set(["SendAiMessage.clientMessageId"]);
+
 const refName = (ref: string) => ref.slice(ref.lastIndexOf("/") + 1);
 // An empty schema is any JSON value.
 const isJson = (name: string) => Object.keys(schemas[name] as Schema).length === 0;
@@ -185,7 +188,7 @@ function properties(name: string, schema: Schema): Property[] {
       const response = !requestSchemas.has(name);
       return {
         name: property,
-        required: required.has(property),
+        required: required.has(property) && !sdkOptional.has(`${name}.${property}`),
         nullable,
         ...describe(inner, response),
         defaultValue: explicit,
