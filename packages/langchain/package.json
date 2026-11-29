@@ -1,6 +1,6 @@
 {
   "name": "@corfedo/langchain",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Corfedo code-search tools for LangChain.js.",
   "license": "Apache-2.0",
   "author": "Wojciech Wentland",

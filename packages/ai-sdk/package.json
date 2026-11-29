@@ -1,6 +1,6 @@
 {
   "name": "@corfedo/ai-sdk",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Corfedo code-search tools for the Vercel AI SDK.",
   "license": "Apache-2.0",
   "author": "Wojciech Wentland",
