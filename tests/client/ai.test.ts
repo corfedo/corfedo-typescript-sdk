@@ -512,6 +512,9 @@ describe("AI runs", () => {
       ((await rejection(ai.send({ ...ASK, clientMessageId: "00000000-0000-0000-0000-000000000000" }))) as CorfedoError)
         .failure,
     ).toBe(CorfedoFailure.InvalidRequest);
+    const nullId = { ...ASK, clientMessageId: null } as unknown as SendAiMessage;
+    expect(invalid(() => ai.stream(nullId))).toBe(CorfedoFailure.InvalidRequest);
+    expect(((await rejection(ai.send(nullId))) as CorfedoError).failure).toBe(CorfedoFailure.InvalidRequest);
     expect(() => ai.reattach("run")).toThrow(TypeError);
     expect(requests).toEqual([]);
   });

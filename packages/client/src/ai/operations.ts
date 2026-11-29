@@ -196,5 +196,7 @@ function id(value: string): string {
 }
 
 function identified(message: SendAiMessage, stream: boolean | null): SendAiMessage {
-  return { ...message, clientMessageId: message.clientMessageId ?? crypto.randomUUID(), stream };
+  // Only an omitted ID is generated; an explicit null still fails request validation.
+  const clientMessageId = message.clientMessageId === undefined ? crypto.randomUUID() : message.clientMessageId;
+  return { ...message, clientMessageId, stream };
 }
