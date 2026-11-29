@@ -95,16 +95,14 @@ jobs:
         # Pre-releases must not become `latest`.
         run: |
           if [[ "$RELEASE_TAG" == *-* ]]; then echo "DIST_TAG=next" >> "$GITHUB_ENV"; else echo "DIST_TAG=latest" >> "$GITHUB_ENV"; fi
-      # Node.js 26 bundles npm 11.20, which supports Trusted Publishing (npm 11.5.1 or later). npm authenticates with
-      # the job's OIDC token when the package has a trusted publisher and falls back to NPM_TOKEN otherwise, which a
-      # package's first publish needs.
+      # Node.js 26 bundles npm 11.20, which supports Trusted Publishing (npm 11.5.1 or later): npm exchanges the job's
+      # OIDC token for a short-lived publish token. Each package's trusted publisher names this repository, release.yml
+      # and the release environment.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
           registry-url: https://registry.npmjs.org
       - name: Publish to npmjs with provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           for package in artifact/dist/packages/*.tgz; do
             npm publish "$package" --access public --provenance --tag "$DIST_TAG"
