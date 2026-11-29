@@ -1,0 +1,46 @@
+{
+  "name": "@corfedo/client",
+  "version": "0.0.1",
+  "description": "Client for Corfedo's public code-search API.",
+  "license": "Apache-2.0",
+  "author": "Wojciech Wentland",
+  "homepage": "https://docs.corfedo.ai/connect/sdks/typescript/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/corfedo/corfedo-typescript-sdk.git",
+    "directory": "packages/client"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tools": {
+      "types": "./dist/tools/index.d.ts",
+      "default": "./dist/tools/index.js"
+    },
+    "./chat": {
+      "types": "./dist/chat/index.d.ts",
+      "default": "./dist/chat/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "contracts/LICENSE",
+    "contracts/NOTICE"
+  ],
+  "scripts": {
+    "prepack": "node ../../scripts/prepare-package.ts"
+  },
+  "dependencies": {
+    "oauth4webapi": "3.8.8"
+  }
+}

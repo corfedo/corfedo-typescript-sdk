@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.tgz
+.local/
+packages/*/LICENSE
+packages/*/NOTICE
+packages/*/contracts/
+artifacts/

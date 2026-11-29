@@ -1,0 +1,28 @@
+{
+  "name": "corfedo-typescript-sdk",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "check-contract": "node scripts/check-contract.ts",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -b packages/client/tsconfig.build.json packages/ai-sdk/tsconfig.build.json packages/langchain/tsconfig.build.json",
+    "test": "vitest run",
+    "pack": "pnpm --filter \"./packages/*\" -r exec pnpm pack --pack-destination ../../dist/packages",
+    "test:package": "node tests/package/consumer.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@langchain/core": "1.2.18",
+    "@types/node": "22.19.0",
+    "ai": "7.0.143",
+    "langchain": "1.5.18",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  }
+}

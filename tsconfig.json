@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@corfedo/client": ["./packages/client/src/index.ts"],
+      "@corfedo/client/tools": ["./packages/client/src/tools/index.ts"],
+      "@corfedo/client/chat": ["./packages/client/src/chat/index.ts"],
+      "@corfedo/ai-sdk": ["./packages/ai-sdk/src/index.ts"],
+      "@corfedo/langchain": ["./packages/langchain/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src", "tests", "scripts", "examples", "vitest.config.ts"]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@corfedo-examples/ai-sdk-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node index.ts"
+  },
+  "dependencies": {
+    "@corfedo/ai-sdk": "workspace:*",
+    "@corfedo/client": "workspace:*",
+    "ai": "7.0.143"
+  }
+}

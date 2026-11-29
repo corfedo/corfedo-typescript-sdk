@@ -1,0 +1,41 @@
+{
+  "name": "@corfedo/langchain",
+  "version": "0.0.1",
+  "description": "Corfedo code-search tools for LangChain.js.",
+  "license": "Apache-2.0",
+  "author": "Wojciech Wentland",
+  "homepage": "https://docs.corfedo.ai/connect/sdks/typescript/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/corfedo/corfedo-typescript-sdk.git",
+    "directory": "packages/langchain"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "contracts/LICENSE",
+    "contracts/NOTICE"
+  ],
+  "scripts": {
+    "prepack": "node ../../scripts/prepare-package.ts"
+  },
+  "dependencies": {
+    "@corfedo/client": "workspace:*"
+  },
+  "peerDependencies": {
+    "@langchain/core": "^1.2.0"
+  }
+}
