@@ -22,8 +22,8 @@ steps.
 
 ## Use Corfedo AI as the model
 
-Calls need an API key with the **Ask Corfedo AI** permission or a browser sign-in with the `corfedo:ai:invoke`
-scope.
+Calls need an API key with the **Search and read code** and **Ask Corfedo AI** permissions, or a browser sign-in
+with the `corfedo:ai:invoke` and `corfedo:repositories:code:read` scopes.
 
 ```ts
 import { createCorfedoLanguageModel } from "@corfedo/ai-sdk";

@@ -38,8 +38,8 @@ npm install @corfedo/client @corfedo/langchain @langchain/core langchain   # Lan
 
 ## Quick start
 
-In your Corfedo workspace, open **Connect** › **Manage connections**, select **Create API key** and download its key
-file. Set `CORFEDO_API_KEY_FILE` to its path.
+In your Corfedo workspace, open **Connect** › **Manage connections**, select **Create API key** with the **Search and read code** permission
+and download its key file. Set `CORFEDO_API_KEY_FILE` to its path.
 
 ```ts
 import { CorfedoClient } from "@corfedo/client";
@@ -47,7 +47,7 @@ import { CorfedoClient } from "@corfedo/client";
 const client = CorfedoClient.fromApiKeyFile(process.env.CORFEDO_API_KEY_FILE!);
 try {
   const page = await client.search.search({ query: "where are search requests parsed" });
-  for (const result of page.results) if (result.kind === "file") console.log(result.repository, result.path);
+  for (const result of page.results) if (result.kind === "file" && "path" in result) console.log(result.repository, result.path);
 } finally {
   await client.close();
 }
@@ -66,8 +66,8 @@ const credentials = await CorfedoAuthentication.signIn({ apiBaseUri: "https://co
 const client = new CorfedoClient(credentials);
 ```
 
-A browser sign-in expires after a short time. For a client that runs longer, pass a `renew` callback that
-refreshes and stores the session (see [keeping a session](docs/authentication.md#keeping-a-session)).
+Without `renew`, a browser sign-in works until its access token expires. For a client that runs longer, pass a
+`renew` callback that refreshes and stores the session (see [keeping a session](docs/authentication.md#keeping-a-session)).
 
 ## Give your model Corfedo's tools
 
@@ -89,7 +89,8 @@ its tool calls to `execute`. See [`examples/`](examples) for OpenAI, Anthropic a
 ## Ask Corfedo AI
 
 Ask Corfedo AI about your code through `client.ai`, or use it as the model in either framework. AI calls need an API
-key with the **Ask Corfedo AI** permission or a browser sign-in with the `corfedo:ai:invoke` scope. The conversation lives in Corfedo, so a call sends only the new user message or
+key with the **Search and read code** and **Ask Corfedo AI** permissions, or a browser sign-in with the
+`corfedo:ai:invoke` and `corfedo:repositories:code:read` scopes. The conversation lives in Corfedo, so a call sends only the new user message or
 the results of the agent's client tool calls:
 
 ```ts
