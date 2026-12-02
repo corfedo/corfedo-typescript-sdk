@@ -1,12 +1,14 @@
 # @corfedo/client
 
-Framework-independent client for Corfedo's public code-search API: API-key and browser sign-in
-authentication with DPoP, the read operations, bounded pagination and typed failures. ES modules
-for Node.js 22.12 or later. Apache-2.0.
+Search and read code across every repository your Corfedo workspace indexes, and ask Corfedo AI, from TypeScript and
+JavaScript. Sign in with an API key or through the browser. ES modules for Node.js 22.12 or later. Apache-2.0.
 
 ```sh
 npm install @corfedo/client
 ```
+
+In your Corfedo workspace, open **Connect** › **Manage connections**, select **Create API key** and download its key
+file. Set `CORFEDO_API_KEY_FILE` to its path.
 
 ```ts
 import { CorfedoClient } from "@corfedo/client";
@@ -21,9 +23,8 @@ try {
 
 `@corfedo/client/tools` holds the framework-neutral AI tools: `createCorfedoTools(client)` returns
 tool `definitions` (name, description, JSON Schema) and `execute(name, input)`, which returns the
-result as exact JSON text. Its `instructions` is optional text for the agent's system prompt: it
-explains that a run of `*` in a credential is masked by the index. `@corfedo/client/chat` holds the framework-neutral parts of the chat
-models in `@corfedo/ai-sdk` and `@corfedo/langchain`.
+result as JSON text. Optionally add its `instructions` to the system prompt so the model knows that a run of `*` in
+returned code is a masked credential.
 
 See the [repository README](https://github.com/corfedo/corfedo-typescript-sdk) for sign-in,
 framework adapters and examples.

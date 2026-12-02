@@ -1,7 +1,7 @@
 # @corfedo/ai-sdk
 
-Corfedo code-search tools and Corfedo's agent as a language model for the
-[Vercel AI SDK](https://ai-sdk.dev) 7. Apache-2.0.
+Give your [Vercel AI SDK](https://ai-sdk.dev) 7 model Corfedo's code search tools, or use Corfedo AI as the model.
+Apache-2.0.
 
 ```sh
 npm install @corfedo/ai-sdk @corfedo/client ai
@@ -16,12 +16,14 @@ const client = CorfedoClient.fromApiKeyFile(process.env.CORFEDO_API_KEY_FILE!);
 const result = await generateText({ model, tools: createCorfedoTools(client), stopWhen: isStepCount(10), prompt });
 ```
 
-Each tool returns the Corfedo result as exact JSON text. A failing tool becomes an error result the
-model sees, and the loop continues; this includes failures that need the application
-(`CorfedoToolError.requiresConsumer`), which applications can detect in the steps' `tool-error`
-parts.
+Each tool returns JSON text. When a tool fails, the model gets the error and the loop continues. Failures your
+application must handle have `CorfedoToolError.requiresConsumer` set. Find them in the `tool-error` parts of the
+steps.
 
-## Corfedo's agent as a model
+## Use Corfedo AI as the model
+
+Calls need an API key with the **Ask Corfedo AI** permission or a browser sign-in with the `corfedo:ai:invoke`
+scope.
 
 ```ts
 import { createCorfedoLanguageModel } from "@corfedo/ai-sdk";
@@ -30,17 +32,17 @@ import { generateText, isStepCount } from "ai";
 const model = createCorfedoLanguageModel(client);
 const first = await generateText({
   model,
-  prompt: "How does shard selection work?",
+  prompt: "How are failed payments retried?",
   providerOptions: { corfedo: { sources: { mode: "only", repositories: [{ kind: "name", name: "acme/payments" }] } } },
 });
 const next = await generateText({
   model,
-  messages: [{ role: "user", content: "How does shard selection work?" }, ...first.response.messages, { role: "user", content: "And ranking?" }],
+  messages: [{ role: "user", content: "How are failed payments retried?" }, ...first.response.messages, { role: "user", content: "And refunds?" }],
 });
 ```
 
-The model is stateful: the conversation lives in Corfedo, which answers with its own tools and
-profile. What it accepts:
+Corfedo keeps the conversation and answers with its own tools and the profile an administrator set for API access.
+What it accepts:
 
 - One new user message per call, as text. The conversation comes from
   `providerOptions.corfedo.conversationId` or from the `providerMetadata.corfedo` that the model
@@ -52,21 +54,21 @@ profile. What it accepts:
   dynamic tool calls with their results.
 - `providerOptions.corfedo`: `conversationId`, `sources`, `references`, `limits` and `tools`
   (Corfedo's core tools). The last four apply to calls that send a user message. Other keys are
-  rejected. The profile an administrator set for API access answers.
+  rejected.
 - `responseFormat` with a JSON schema (`Output.object`) asks for a structured answer. A stream then
   returns no step text, only the answer once the run ends.
 - System messages, files, temperature, top-p, top-k, penalties, seed, maximum output tokens, stop
   sequences, reasoning and a tool choice other than `auto` fail with `CorfedoUnsupportedInputError`
   before anything is sent. Instructions and generation settings belong to the profile.
 
-The answer comes from the run's completion. Streamed text is display output and includes the text
+Use the final result as the answer. Streamed text is for display and includes the text
 of steps that end with tool calls. If text already streamed is discarded, for example after the
 run recovered from a crash, the stream fails with `CorfedoOutputDiscardedError`; the run continues
 and its answer can be read with `client.ai.getRun(runId)`. A run that ends without an answer fails
 with `CorfedoRunError` and its outcome. A dropped connection is recovered inside the call. Message
 parts carry `providerMetadata.corfedo` with the conversation and run IDs; the finish adds the
 outcome and the citation map of the answer's `cite:` links. Aborting a call ends its subscription,
-not the run; `client.ai.cancel(runId)` cancels the run. The key needs the AI capability.
+not the run; `client.ai.cancel(runId)` cancels the run.
 
 See the [repository README](https://github.com/corfedo/corfedo-typescript-sdk).
 

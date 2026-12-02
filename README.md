@@ -38,6 +38,9 @@ npm install @corfedo/client @corfedo/langchain @langchain/core langchain   # Lan
 
 ## Quick start
 
+In your Corfedo workspace, open **Connect** › **Manage connections**, select **Create API key** and download its key
+file. Set `CORFEDO_API_KEY_FILE` to its path.
+
 ```ts
 import { CorfedoClient } from "@corfedo/client";
 
@@ -63,12 +66,12 @@ const credentials = await CorfedoAuthentication.signIn({ apiBaseUri: "https://co
 const client = new CorfedoClient(credentials);
 ```
 
-Human access tokens are short-lived; a long-lived client takes a `renew` callback that refreshes
-and stores the session (see [keeping a session](docs/authentication.md#keeping-a-session)).
+A browser sign-in expires after a short time. For a client that runs longer, pass a `renew` callback that
+refreshes and stores the session (see [keeping a session](docs/authentication.md#keeping-a-session)).
 
 ## Give your model Corfedo's tools
 
-With an AI framework, the application owns the model and the loop; Corfedo supplies the tools:
+Give the model your application already runs Corfedo's tools:
 
 ```ts
 import { createCorfedoTools } from "@corfedo/ai-sdk";
@@ -78,28 +81,27 @@ const result = await generateText({ model, tools: createCorfedoTools(client), st
 ```
 
 `createCorfedoLangChainTools(client)` from `@corfedo/langchain` returns LangChain structured
-tools for `createAgent`. Tools return exact JSON text; tool failures are `CorfedoToolError`s whose
+tools for `createAgent`. Tools return JSON text; tool failures are `CorfedoToolError`s whose
 messages are safe to show to the model. Other frameworks and provider SDKs use
 `createCorfedoTools` from `@corfedo/client/tools` directly: pass its `definitions` to the model and
 its tool calls to `execute`. See [`examples/`](examples) for OpenAI, Anthropic and AI SDK agents.
 
 ## Ask Corfedo AI
 
-Corfedo AI answers questions about the code itself, through `client.ai` or as a model in
-either framework. The conversation lives in Corfedo, so a call sends only the new user message or
+Ask Corfedo AI about your code through `client.ai`, or use it as the model in either framework. AI calls need an API
+key with the **Ask Corfedo AI** permission or a browser sign-in with the `corfedo:ai:invoke` scope. The conversation lives in Corfedo, so a call sends only the new user message or
 the results of the agent's client tool calls:
 
 ```ts
 import { createCorfedoLanguageModel } from "@corfedo/ai-sdk";
 import { streamText } from "ai";
 
-const result = streamText({ model: createCorfedoLanguageModel(client), prompt: "How does shard selection work?" });
+const result = streamText({ model: createCorfedoLanguageModel(client), prompt: "How are failed payments retried?" });
 for await (const text of result.textStream) process.stdout.write(text);
 ```
 
-`ChatCorfedo` from `@corfedo/langchain` is the LangChain chat model. The package READMEs state
-what the models accept. AI calls need an API key with the AI capability or a sign-in with the
-`corfedo:ai:invoke` scope.
+`ChatCorfedo` from `@corfedo/langchain` is the LangChain chat model.
+[`@corfedo/ai-sdk`](packages/ai-sdk) and [`@corfedo/langchain`](packages/langchain) list what each model accepts.
 
 ## Documentation
 
